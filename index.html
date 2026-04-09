@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OESTE.NET — Internet 1 Giga para Gamers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cyan: #00f5ff;
+      --purple: #9d00ff;
+      --green: #00ff88;
+      --red: #ff003c;
+      --dark: #05050f;
+      --dark2: #0a0a1a;
+      --dark3: #0f0f22;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(0,245,255,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── CANVAS BACKGROUND ── */
+    #canvas-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(5,5,15,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    nav.scrolled { padding: 0.7rem 4rem; }
+
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 2px;
+    }
+
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #000 !important;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      -webkit-text-fill-color: #000 !important;
+    }
+    .nav-cta:hover { transform: scale(1.05); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse-dot 1.5s ease infinite;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+
+    .glitch {
+      position: relative;
+      display: inline-block;
+      color: #fff;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      font: inherit;
+    }
+    .glitch::before {
+      color: var(--cyan);
+      animation: glitch1 3s infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    }
+    .glitch::after {
+      color: var(--purple);
+      animation: glitch2 3s infinite;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    }
+
+    .hero-gradient-text {
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.6);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeDown 0.8s 0.2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeDown 0.8s 0.3s ease both;
+    }
+
+    .btn-primary {
+      position: relative;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #000;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,245,255,0.4); }
+    .btn-primary:hover::after { opacity: 1; }
+
+    .btn-ghost {
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Speed display */
+    .hero-speed {
+      margin-top: 4rem;
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+    .speed-item { text-align: center; }
+    .speed-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .speed-value.cyan { color: var(--cyan); text-shadow: 0 0 30px rgba(0,245,255,0.5); }
+    .speed-value.purple { color: var(--purple); text-shadow: 0 0 30px rgba(157,0,255,0.5); }
+    .speed-value.green { color: var(--green); text-shadow: 0 0 30px rgba(0,255,136,0.5); }
+    .speed-label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.3rem;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeIn 2s ease both;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollAnim 2s ease infinite;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-item {
+      flex: 1;
+      min-width: 200px;
+      padding: 2rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(0,245,255,0.04); }
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .stat-item:hover::before { transform: scaleX(1); }
+    .stat-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+    .stat-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTIONS GENERIC ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: rgba(255,255,255,0.5);
+      font-size: 1rem;
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* ── FEATURES ── */
+    #features { background: var(--dark2); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,245,255,0.4);
+      box-shadow: 0 20px 60px rgba(0,245,255,0.1);
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .feature-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .feature-desc {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid rgba(0,245,255,0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    /* ── PLAN SECTION ── */
+    #plano { background: var(--dark3); }
+    .plan-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .plan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .plan-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,245,255,0.05), rgba(157,0,255,0.05));
+      pointer-events: none;
+    }
+
+    .plan-popular {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+    }
+
+    .plan-speed {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .plan-speed-unit {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .plan-price {
+      margin: 1.5rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .plan-price-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .plan-price-value {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .plan-price-value sup { font-size: 1.2rem; vertical-align: super; color: var(--cyan); }
+    .plan-price-value sub {
+      font-size: 1rem;
+      vertical-align: baseline;
+      color: rgba(255,255,255,0.4);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+    }
+
+    .plan-features-list { list-style: none; margin: 1.5rem 0; }
+    .plan-features-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .plan-features-list li:last-child { border-bottom: none; }
+    .check-icon { color: var(--green); font-size: 1.1rem; }
+
+    .plan-info { }
+    .plan-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+    .plan-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .perk {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: border-color 0.3s;
+    }
+    .perk:hover { border-color: rgba(0,245,255,0.4); }
+    .perk-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .perk-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .perk-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+    /* ── GAMES MARQUEE ── */
+    #games-bar {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .game-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      flex-shrink: 0;
+      transition: color 0.3s;
+    }
+    .game-tag.active { color: var(--cyan); }
+
+    /* ── PING SECTION ── */
+    #ping-section { background: var(--dark); }
+    .ping-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .ping-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 320px;
+    }
+    .ping-rings {
+      position: absolute;
+      width: 300px; height: 300px;
+    }
+    .ring {
+      position: absolute;
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 50%;
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+    .ring:nth-child(1) { inset: 0; animation-delay: 0s; }
+    .ring:nth-child(2) { inset: 30px; animation-delay: 0.5s; }
+    .ring:nth-child(3) { inset: 60px; animation-delay: 1s; }
+    .ring:nth-child(4) { inset: 90px; animation-delay: 1.5s; }
+    .ring:nth-child(5) { inset: 120px; animation-delay: 2s; }
+    .ping-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      background: rgba(0,245,255,0.05);
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      width: 120px; height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(0,245,255,0.2);
+    }
+    .ping-ms {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+    }
+    .ping-label { font-size: 0.65rem; letter-spacing: 2px; color: rgba(255,255,255,0.4); }
+
+    .ping-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .ping-info p {
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .ping-stats {
+      display: flex;
+      gap: 2rem;
+    }
+    .pstat { }
+    .pstat-num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .pstat-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── TESTIMONIALS ── */
+    #depoimentos { background: var(--dark2); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .testimonial-card:hover { border-color: rgba(157,0,255,0.4); transform: translateY(-4px); }
+    .testimonial-stars { color: var(--cyan); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-text {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #000;
+      flex-shrink: 0;
+    }
+    .author-name { font-weight: 600; font-size: 0.9rem; }
+    .author-tag { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+
+    /* ── CTA FINAL ── */
+    #cta-final {
+      background: var(--dark3);
+      text-align: center;
+    }
+    .cta-box {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .cta-box .section-title { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 1.5rem; }
+    .cta-box p {
+      color: rgba(255,255,255,0.5);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    /* WhatsApp pulse */
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 1.1rem 3rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 0 40px rgba(37,211,102,0.3);
+      transition: all 0.3s;
+      animation: waPulse 2s ease infinite;
+    }
+    .btn-whatsapp:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(37,211,102,0.5); animation: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .footer-text { color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.8rem; text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ── FLOATING WA BUTTON ── */
+    .float-wa {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 200;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      animation: floatBounce 3s ease infinite;
+      transition: transform 0.2s;
+    }
+    .float-wa:hover { transform: scale(1.1); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollAnim {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+      50%       { opacity: 1;   transform: scaleY(1);   transform-origin: top; }
+    }
+    @keyframes glitch1 {
+      0%, 90%, 100% { transform: translate(0); opacity: 0; }
+      92%            { transform: translate(-3px, 1px); opacity: 0.8; }
+      94%            { transform: translate(3px, -1px); opacity: 0.8; }
+      96%            { transform: translate(-2px, 2px); opacity: 0; }
+    }
+    @keyframes glitch2 {
+      0%, 88%, 100% { transform: translate(0); opacity: 0; }
+      90%            { transform: translate(3px, -2px); opacity: 0.6; }
+      92%            { transform: translate(-3px, 2px); opacity: 0.6; }
+      94%            { transform: translate(0); opacity: 0; }
+    }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.15; transform: scale(1); }
+      50%       { opacity: 0.4;  transform: scale(1.03); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(37,211,102,0.3); }
+      50%       { box-shadow: 0 0 60px rgba(37,211,102,0.6); }
+    }
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.7rem 1.5rem; }
+      .nav-links { display: none; }
+      .plan-wrapper { grid-template-columns: 1fr; }
+      .ping-content { grid-template-columns: 1fr; }
+      .ping-visual { height: 220px; }
+      .ping-rings { width: 200px; height: 200px; }
+      footer { flex-direction: column; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">OESTE.NET</div>
+  <div class="nav-links">
+    <a href="#features">Recursos</a>
+    <a href="#plano">Plano</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#cta-final" class="nav-cta">Assinar Agora</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Internet para Gamers
+    </div>
+    <h1 class="hero-title">
+      <span class="glitch" data-text="DOMINE">DOMINE</span><br/>
+      <span class="hero-gradient-text">O JOGO.</span>
+    </h1>
+    <p class="hero-sub">
+      Internet de <strong style="color:#fff">1 Giga</strong> feita para quem leva o jogo a sério.
+      Sem lag, sem travamento, sem desculpa.
+    </p>
+    <div class="hero-buttons">
+      <a href="#cta-final" class="btn-primary">
+        ⚡ Quero o 1 Giga
+      </a>
+      <a href="#plano" class="btn-ghost">
+        Ver plano →
+      </a>
+    </div>
+
+    <div class="hero-speed">
+      <div class="speed-item">
+        <div class="speed-value cyan" id="counter-down">0</div>
+        <div class="speed-label">Mbps Download</div>
+      </div>
+      <div class="speed-item">
+        <div class="speed-value purple" id="counter-up">0</div>
+        <div class="speed-label">Mbps Upload</div>
+      </div>
+      <div class="speed-item">
+        <div class="speed-value green" id="counter-ping">999</div>
+        <div class="speed-label">ms Ping</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    Scroll
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <div class="stat-num">1 Gbps</div>
+    <div class="stat-desc">Velocidade máxima</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">&lt;5ms</div>
+    <div class="stat-desc">Ping médio</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">99.9%</div>
+    <div class="stat-desc">Uptime garantido</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-desc">Suporte gamer</div>
+  </div>
+</div>
+
+<!-- GAMES MARQUEE -->
+<div id="games-bar">
+  <div class="marquee-track">
+    <span class="game-tag active">Free Fire</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Valorant</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">League of Legends</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Counter-Strike 2</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">Fortnite</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">EA FC 25</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">Call of Duty</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">GTA Online</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">Apex Legends</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Minecraft</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Roblox</span>
+    <span class="game-tag">·</span>
+    <!-- duplicado para loop contínuo -->
+    <span class="game-tag active">Free Fire</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Valorant</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">League of Legends</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Counter-Strike 2</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">Fortnite</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">EA FC 25</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">Call of Duty</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">GTA Online</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag active">Apex Legends</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Minecraft</span>
+    <span class="game-tag">·</span>
+    <span class="game-tag">Roblox</span>
+    <span class="game-tag">·</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <p class="section-tag reveal">// Tecnologia</p>
+    <h2 class="section-title reveal">Por que <span style="color:var(--cyan)">gamers</span><br/>escolhem a Oeste?</h2>
+    <p class="section-sub reveal">
+      Infraestrutura pensada do zero para zero lag. Cada milissegundo importa quando você está competindo.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-title">Velocidade 1 Giga</div>
+        <div class="feature-desc">1000 Mbps de download simétrico. Baixe jogos de 100GB em minutos e jogue online sem concorrência pela banda.</div>
+        <span class="feature-tag">Fibra Óptica</span>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-title">Ping Ultra Baixo</div>
+        <div class="feature-desc">Latência inferior a 5ms nos principais servidores de jogos. A diferença entre ganhar e perder uma ranked.</div>
+        <span class="feature-tag">&lt;5ms</span>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🛡️</span>
+        <div class="feature-title">Zero Throttling</div>
+        <div class="feature-desc">Sem limitação de velocidade nos horários de pico. Jogamos junto contigo das 22h às 4h da manhã.</div>
+        <span class="feature-tag">Sem limites</span>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🌐</span>
+        <div class="feature-title">IP Dedicado</div>
+        <div class="feature-desc">Conexão exclusiva, sem compartilhamento excessivo. Seu jogo, sua conexão, seu desempenho.</div>
+        <span class="feature-tag">Premium</span>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">🔧</span>
+        <div class="feature-title">Suporte 24/7</div>
+        <div class="feature-desc">Time técnico especializado sempre disponível. Precisa de ajuda às 3h num torneio? Estamos aqui.</div>
+        <span class="feature-tag">Sempre online</span>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-icon">📡</span>
+        <div class="feature-title">Fibra até Você</div>
+        <div class="feature-desc">FTTH — Fibra Óptica até a porta do seu imóvel. A tecnologia mais moderna disponível hoje.</div>
+        <span class="feature-tag">FTTH</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PING SECTION -->
+<section id="ping-section">
+  <div class="section-inner">
+    <div class="ping-content">
+      <div class="ping-visual">
+        <div class="ping-rings">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+        </div>
+        <div class="ping-center">
+          <div class="ping-ms">3ms</div>
+          <div class="ping-label">PING</div>
+        </div>
+      </div>
+
+      <div class="ping-info reveal">
+        <p class="section-tag">// Latência</p>
+        <h3>Menos lag.<br/><span style="color:var(--green)">Mais kills.</span></h3>
+        <p>
+          Ping alto é a desculpa do passado. Com a Oeste.net, você tem a menor latência possível,
+          com roteamento otimizado para os principais servidores de jogos do Brasil.
+        </p>
+        <div class="ping-stats">
+          <div class="pstat">
+            <div class="pstat-num">3ms</div>
+            <div class="pstat-label">Ping mínimo</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-num">0%</div>
+            <div class="pstat-label">Packet loss</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-num">99.9%</div>
+            <div class="pstat-label">Estabilidade</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANO -->
+<section id="plano">
+  <div class="section-inner">
+    <p class="section-tag reveal">// O Plano</p>
+    <h2 class="section-title reveal">Tudo que você precisa.<br/><span style="color:var(--cyan)">Um único plano.</span></h2>
+
+    <div class="plan-wrapper">
+      <div class="plan-card reveal">
+        <span class="plan-popular">⚡ Mais Popular</span>
+        <div class="plan-speed">1</div>
+        <div class="plan-speed-unit">Gbps — Fibra Óptica</div>
+
+        <div class="plan-price">
+          <div class="plan-price-label">a partir de</div>
+          <div class="plan-price-value">
+            <sup>R$</sup> 159<span style="font-size:1.4rem;color:#fff">,90</span><sub>/mês</sub>
+          </div>
+        </div>
+
+        <ul class="plan-features-list">
+          <li><span class="check-icon">✓</span> 1000 Mbps Download</li>
+          <li><span class="check-icon">✓</span> 1000 Mbps Upload</li>
+          <li><span class="check-icon">✓</span> Fibra Óptica FTTH</li>
+          <li><span class="check-icon">✓</span> Ping ultra baixo (&lt;5ms)</li>
+          <li><span class="check-icon">✓</span> Sem limite de dados</li>
+          <li><span class="check-icon">✓</span> IP dedicado incluso</li>
+          <li><span class="check-icon">✓</span> Suporte 24/7</li>
+          <li><span class="check-icon">✓</span> Instalação gratuita</li>
+        </ul>
+
+        <a href="#cta-final" class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem">
+          ⚡ Assinar Agora
+        </a>
+      </div>
+
+      <div class="plan-info reveal">
+        <h3>Por que <span style="color:var(--cyan)">1 Giga</span> muda tudo?</h3>
+        <div class="plan-perks">
+          <div class="perk">
+            <span class="perk-icon">🎮</span>
+            <div>
+              <div class="perk-title">Múltiplos dispositivos</div>
+              <div class="perk-desc">Todos jogando, streamando e baixando ao mesmo tempo. Sem brigar pela internet.</div>
+            </div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon">📺</span>
+            <div>
+              <div class="perk-title">Streaming 4K</div>
+              <div class="perk-desc">Netflix, YouTube, Twitch em 4K Ultra HD enquanto você joga. Zero buffering.</div>
+            </div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon">⬇️</span>
+            <div>
+              <div class="perk-title">Downloads instantâneos</div>
+              <div class="perk-desc">Call of Duty (300GB) em menos de 45 minutos. Acabou a espera de horas.</div>
+            </div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon">🏆</span>
+            <div>
+              <div class="perk-title">Vantagem competitiva</div>
+              <div class="perk-desc">Conexão estável = reflexos sem delay = mais vitórias. É matemática.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="depoimentos">
+  <div class="section-inner">
+    <p class="section-tag reveal">// Comunidade</p>
+    <h2 class="section-title reveal">Quem joga com a Oeste<br/><span style="color:var(--purple)">não volta atrás.</span></h2>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <div class="testimonial-text">"Subi de Prata para Diamante em 3 semanas depois que mudei para a Oeste. O ping caiu de 120ms para 4ms. Não é coincidência."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">GS</div>
+          <div>
+            <div class="author-name">Gabriel S.</div>
+            <div class="author-tag">Valorant — Diamante 2</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <div class="testimonial-text">"Stream na Twitch com 0 travamento, jogo simultâneo, câmera ligada. O 1 Giga da Oeste aguenta tudo isso tranquilo."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">MF</div>
+          <div>
+            <div class="author-name">Mari F.</div>
+            <div class="author-tag">Streamer — 2.1k seguidores</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <div class="testimonial-text">"Minha família toda usa a internet ao mesmo tempo e nunca travou. Eu jogo ranked, minha esposa assiste série, meu filho no Roblox. Perfeito."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">RL</div>
+          <div>
+            <div class="author-name">Ricardo L.</div>
+            <div class="author-tag">Cliente há 8 meses</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta-final">
+  <div class="cta-box">
+    <p class="section-tag">// Hora de jogar de verdade</p>
+    <h2 class="section-title reveal">
+      Pronto para <span style="color:var(--cyan)">1 Giga</span><br/>de pura velocidade?
+    </h2>
+    <p class="reveal">
+      Sem contrato de fidelidade no primeiro mês. Instalação gratuita. Suporte humano 24/7.<br/>
+      Consulte a disponibilidade na sua região agora.
+    </p>
+    <a href="https://wa.me/5500000000000?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20plano%201%20Giga%20da%20Oeste.net" class="btn-whatsapp reveal" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar com Consultor
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OESTE.NET</div>
+  <div class="footer-text">© 2024 Oeste.net — Internet de Alta Performance</div>
+  <div class="footer-links">
+    <a href="#">Privacidade</a>
+    <a href="#">Termos</a>
+    <a href="https://dev.oeste.net.br/" target="_blank">Site Oficial</a>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/5500000000000?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20plano%201%20Giga%20da%20Oeste.net" class="float-wa" target="_blank" title="Falar no WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="#fff" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// ── CANVAS PARTICLES ──────────────────────────────────────────
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function rand(a, b) { return Math.random() * (b - a) + a; }
+
+const COLORS = ['#00f5ff', '#9d00ff', '#00ff88'];
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = rand(0, W);
+    this.y = rand(0, H);
+    this.vx = rand(-0.3, 0.3);
+    this.vy = rand(-0.5, -0.1);
+    this.alpha = rand(0.1, 0.5);
+    this.size = rand(1, 2.5);
+    this.color = COLORS[Math.floor(rand(0, COLORS.length))];
+    this.life = 0;
+    this.maxLife = rand(150, 400);
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life++;
+    if (this.life > this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    ctx.globalAlpha = this.alpha * (1 - this.life / this.maxLife);
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+// Grid lines
+function drawGrid() {
+  ctx.globalAlpha = 0.03;
+  ctx.strokeStyle = '#00f5ff';
+  ctx.lineWidth = 1;
+  const step = 80;
+  for (let x = 0; x < W; x += step) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y < H; y += step) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+}
+
+function loop() {
+  ctx.clearRect(0, 0, W, H);
+  drawGrid();
+  particles.forEach(p => { p.update(); p.draw(); });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+}
+loop();
+
+// ── NAVBAR SCROLL ──────────────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ── COUNTER ANIMATION ─────────────────────────────────────────
+function animCounter(el, from, to, duration, suffix='') {
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const prog = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    el.textContent = Math.round(from + (to - from) * ease) + suffix;
+    if (prog < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+let countersStarted = false;
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !countersStarted) {
+      countersStarted = true;
+      animCounter(document.getElementById('counter-down'), 0, 1000, 2000);
+      animCounter(document.getElementById('counter-up'), 0, 1000, 2200);
+      animCounter(document.getElementById('counter-ping'), 999, 3, 2000);
+    }
+  });
+}, { threshold: 0.3 });
+counterObs.observe(document.getElementById('hero'));
+
+// ── SCROLL REVEAL ──────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── MOUSE PARALLAX ON HERO ────────────────────────────────────
+document.addEventListener('mousemove', (e) => {
+  const dx = (e.clientX / window.innerWidth - 0.5) * 20;
+  const dy = (e.clientY / window.innerHeight - 0.5) * 20;
+  document.querySelector('.hero-title').style.transform = `translate(${dx * 0.3}px, ${dy * 0.3}px)`;
+});
+</script>
+</body>
+</html>
